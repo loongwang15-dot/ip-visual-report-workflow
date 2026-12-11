@@ -1,10 +1,10 @@
-# IP Design OS
+# IP Visual Report Workflow · IP 视觉汇报
 
 **从一个或多个已确认的 IP 形象，做到一套可评审的商业提案，以及一组能独立审校和返修的作品。**
 
-IP Design OS 面向品牌、城市及公共传播的 IP 设计项目。输入一个或多个已确认的 IP 形象、项目文案和用途，输出一套能给客户评审的视觉提案，以及项目所需的独立物料。最大的不同：提案里的海报、条漫、表情和文创有对应的独立成品，不只是页面上的效果占位。
+IP 视觉汇报 Skill 面向品牌、城市及公共传播的 IP 设计项目。输入一个或多个已确认的 IP 形象、项目文案和用途，输出一套能给客户评审的视觉提案，以及项目所需的独立物料。最大的不同：提案里的海报、条漫、表情和文创有对应的独立成品，不只是页面上的效果占位。
 
-[案例展示](#案例展示) · [专项 Skill](#专项-skill-与实测成品) · [方法与结论](#提案怎么做怎么验收) · [安装到 Agent](#安装到-agent) · [版本索引](#版本索引)
+[案例展示](#案例展示) · [专项 Skill](#专项-skill-与实测成品) · [方法与结论](#提案怎么做怎么验收) · [安装与使用手册](docs/user-guide.md) · [版本索引](#版本索引)
 
 ## 案例展示
 
@@ -127,24 +127,12 @@ IP Design OS 面向品牌、城市及公共传播的 IP 设计项目。输入一
 
 ## 安装到 Agent
 
-**版本入口：** [IP 视觉汇报全流程 v1.1.0](https://github.com/loongwang15-dot/ip-design-os/tree/27569daef2e5159b1bae0717db8f053511a9d426/versions/ip-visual-report-workflow/1.1.0) · [部署校验清单](https://github.com/loongwang15-dot/ip-design-os/blob/27569daef2e5159b1bae0717db8f053511a9d426/versions/ip-visual-report-workflow/1.1.0/deployment-manifest.json)
+当前公开版本为 v1.1.0。公开仓库提供完整 Skill、部署校验清单和使用手册，安装只从本仓取文件。
 
-Codex 优先用项目级安装：完整 Skill 放到项目根目录的 `.agents/skills/`。需要跨项目使用时，才放入用户级 `~/.agents/skills/`。其他 Agent 以它实际支持的 Skills 目录为准；能复制文件不等于能调用工具。参见 [Codex 官方 Skills 说明](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)。
+1. 按[安装与使用手册](docs/user-guide.md#安装到当前-codex-项目)检查环境、校验 17 个文件并安装到项目。
+2. 在新会话里输入 `$ip-visual-report-workflow`，附上角色母版、项目简报和所需交付物。
 
-### 复制给 Agent 的安装指令
-
-```text
-请安装 IP 视觉汇报全流程 Skill v1.1.0，仅安装到当前项目，不运行设计、不生图。
-源码仓库：https://github.com/loongwang15-dot/ip-design-os.git
-固定提交：27569daef2e5159b1bae0717db8f053511a9d426
-版本目录：versions/ip-visual-report-workflow/1.1.0/
-
-1. 拉取并检出固定提交。保留原始文件字节，避免 Git 自动转换换行影响校验。
-2. 读取该版本的 deployment-manifest.json，核对文件数量、字节数和 SHA-256。
-3. Codex：完整复制版本目录内的 ip-visual-report-workflow/ 到当前项目的 .agents/skills/；保留 sources/、references/、assets/ 和 scripts/。如果目标已有版本，先报告差异，不覆盖、不删除。其他 Agent 请先按该宿主文档确认 Skills 路径和工具能力。
-4. 安装后在新会话或技能选择器确认 ip-visual-report-workflow 可发现，并检查专项文件与真实生图工具是否可用。不能验证的部分写“未验证”；不要用摘要替代原 Skill，也不要把“已复制”说成“已运行”。
-5. 最后只报告版本、安装位置、校验结果、发现状态和缺少的依赖，不执行商业项目。
-```
+[固定的 v1.1.0 Skill 源码](https://github.com/loongwang15-dot/ip-visual-report-workflow/tree/01cbc41ff4e87dbfa046c3447aba4ba20b2378ec/ip-visual-report-workflow) · [部署校验清单](deployment-manifest.json) · [术语和字段映射](docs/user-guide.md#术语和字段映射)
 
 ### 推荐的 Codex 模型
 
@@ -164,23 +152,8 @@ Codex 优先用项目级安装：完整 Skill 放到项目根目录的 `.agents/
 
 ## 版本索引
 
-按归档日期从早到晚排列。同一天的同一个 Skill 按版本号递增排列。
+| 版本 | 公开内容 |
+| --- | --- |
+| v1.1.0 | [Skill 源码](ip-visual-report-workflow/) · [变更记录](CHANGELOG.md) · [部署清单](deployment-manifest.json) · [原始验证说明](VALIDATION.md) |
 
-| 日期 | Skill | 版本 | 归档状态 | 说明 |
-| --- | --- | --- | --- | --- |
-| 2026-10-11 | IP Design OS Unified | [0.1.1](https://github.com/loongwang15-dot/ip-design-os/blob/main/versions/ip-design-os-unified/0.1.1/) | 历史候选 | 原始一体化版本，附 SEH 验证与回滚说明。保留固定标签 [ip-design-os-unified-v0.1.1](https://github.com/loongwang15-dot/ip-design-os/tree/ip-design-os-unified-v0.1.1)。 |
-| 2026-12-01 | IP Design OS Unified | [1.0.0](https://github.com/loongwang15-dot/ip-design-os/blob/main/versions/ip-design-os-unified/1.0.0/) | 历史过渡候选 | 视觉规范解绑过渡版。入口标记为 1.0.0，包内旧版本文件仍标记为 0.1.1。 |
-| 2026-12-01 | IP Design OS Unified | [2.0.0](https://github.com/loongwang15-dot/ip-design-os/blob/main/versions/ip-design-os-unified/2.0.0/) | 历史归档 | Unified 系列最后一个归档版本。本机入口已移除。 |
-| 2026-12-08 | IP 视觉汇报标准模板 | [1.0.0](https://github.com/loongwang15-dot/ip-design-os/blob/main/versions/ip-visual-report-workflow/1.0.0/) | 独立模板备份 | 收录经项目验收的 15 页编排、原图放置和检查程序。已回放验证，目标宿主部署待验证。 |
-| 2026-12-08 | IP 视觉汇报全流程 | [1.1.0](https://github.com/loongwang15-dot/ip-design-os/blob/main/versions/ip-visual-report-workflow/1.1.0/) | 当前部署备份 | 从母版、专项原包到策展、单页回退与验证的完整本机 Skill 快照。 |
-
-各 Skill 独立编号。打开具体版本目录可查看版本说明、验证记录和可恢复封装。另见 [版本目录](https://github.com/loongwang15-dot/ip-design-os/blob/main/versions/)和[机器可读索引](https://github.com/loongwang15-dot/ip-design-os/blob/main/VERSION-INDEX.json)。
-
-## 既有资料
-
-- `doubao/` 存放仓库已有的豆包专业模块。
-- [resources/](https://github.com/loongwang15-dot/ip-design-os/blob/main/resources/README.md) 存放行业与 PPE 资源，当前批次待审核。
-
-## 版本管理
-
-每次交付使用 `versions/<skill-id>/<version>/` 独立保存，并记录变更、验证和校验清单。使用版本目录、Git 提交或既有标签定位可恢复的归档。归档和目标应用部署状态分别记录。
+本仓是 IP 视觉汇报 Skill 的公开发布、安装和案例入口。[IP Design OS](https://github.com/loongwang15-dot/ip-design-os)保留历史研发与部署备份，访问需仓库授权。
