@@ -1,0 +1,240 @@
+{
+  "id": "accepted-report-v1",
+  "size": [
+    1664,
+    936
+  ],
+  "pages": [
+    {
+      "id": "cover",
+      "kind": "confirmed-cover",
+      "filename": "01-cover.png",
+      "preserve_original": true
+    },
+    {
+      "id": "character",
+      "kind": "base",
+      "filename": "02-character.png"
+    },
+    {
+      "id": "turnaround",
+      "kind": "base",
+      "filename": "03-turnaround.png"
+    },
+    {
+      "id": "palette",
+      "kind": "base",
+      "filename": "04-palette.png"
+    },
+    {
+      "id": "actions",
+      "kind": "base",
+      "filename": "05-actions.png"
+    },
+    {
+      "id": "companion",
+      "kind": "base",
+      "filename": "06-companion.png"
+    },
+    {
+      "id": "graphics",
+      "kind": "base",
+      "filename": "07-graphics.png"
+    },
+    {
+      "id": "occupation",
+      "kind": "occupation",
+      "filename": "08-occupation.png"
+    },
+    {
+      "id": "poster-1",
+      "kind": "poster",
+      "filename": "09-poster-1.png",
+      "boxes": [
+        [
+          515,
+          55,
+          540,
+          810
+        ],
+        [
+          1092,
+          55,
+          540,
+          810
+        ]
+      ]
+    },
+    {
+      "id": "poster-2",
+      "kind": "poster",
+      "filename": "10-poster-2.png",
+      "boxes": [
+        [
+          48,
+          52,
+          544,
+          816
+        ],
+        [
+          628,
+          52,
+          544,
+          816
+        ]
+      ]
+    },
+    {
+      "id": "comic-1",
+      "kind": "comic",
+      "filename": "11-comic-1.png",
+      "boxes": [
+        [
+          437,
+          30,
+          578,
+          867
+        ],
+        [
+          1048,
+          30,
+          578,
+          867
+        ]
+      ]
+    },
+    {
+      "id": "comic-2",
+      "kind": "comic",
+      "filename": "12-comic-2.png",
+      "boxes": [
+        [
+          49,
+          30,
+          578,
+          867
+        ],
+        [
+          660,
+          30,
+          578,
+          867
+        ]
+      ]
+    },
+    {
+      "id": "expressions",
+      "kind": "expression",
+      "filename": "13-expressions.png",
+      "boxes": [
+        [
+          432,
+          129,
+          286,
+          286
+        ],
+        [
+          734,
+          129,
+          286,
+          286
+        ],
+        [
+          1036,
+          129,
+          286,
+          286
+        ],
+        [
+          1338,
+          129,
+          286,
+          286
+        ],
+        [
+          432,
+          506,
+          286,
+          286
+        ],
+        [
+          734,
+          506,
+          286,
+          286
+        ],
+        [
+          1036,
+          506,
+          286,
+          286
+        ],
+        [
+          1338,
+          506,
+          286,
+          286
+        ]
+      ]
+    },
+    {
+      "id": "merchandise",
+      "kind": "merchandise",
+      "filename": "14-merchandise.png",
+      "boxes": [
+        [
+          83,
+          329,
+          819,
+          546
+        ],
+        [
+          963,
+          65,
+          594,
+          396
+        ],
+        [
+          963,
+          483,
+          594,
+          396
+        ]
+      ]
+    },
+    {
+      "id": "closing",
+      "kind": "closing",
+      "filename": "15-closing.png"
+    }
+  ],
+  "specialists": {
+    "poster": {
+      "name": "universal-poster-design",
+      "version": "1.1.0",
+      "mode": "SERIES",
+      "ratio": [
+        2,
+        3
+      ]
+    },
+    "comic": {
+      "name": "industrial-safety-manga-studio",
+      "version": "1.0.0",
+      "mode": "GPT_NATIVE",
+      "ratio": [
+        2,
+        3
+      ]
+    },
+    "merchandise": {
+      "name": "cultural-design-workflow",
+      "version": "1.1.0",
+      "mode": "CONCEPT",
+      "ratio": [
+        3,
+        2
+      ]
+    }
+  }
+}

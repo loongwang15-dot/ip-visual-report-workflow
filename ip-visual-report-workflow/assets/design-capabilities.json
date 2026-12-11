@@ -1,0 +1,305 @@
+{
+  "version": "1.1.0",
+  "source_packages": {
+    "presentation": {
+      "name": "IP 视觉汇报候选",
+      "version": "2.0.0-alpha.1",
+      "file": "IP视觉汇报与专项协同_Codex候选技能包.zip",
+      "sha256": "70978e78592797925b86549697ad03b543f5259ef61ee11dd2e2e069aea30dcf",
+      "entry": ".agents/skills/ip-visual-presentation-v2/SKILL.md"
+    },
+    "coordinator": {
+      "name": "IP Design OS 专项协同候选",
+      "version": "3.0.0-alpha.2",
+      "file": "IP视觉汇报与专项协同_Codex候选技能包.zip",
+      "sha256": "70978e78592797925b86549697ad03b543f5259ef61ee11dd2e2e069aea30dcf",
+      "entry": ".agents/skills/ip-design-os-specialist-v3/SKILL.md"
+    },
+    "workwear": {
+      "name": "职业服装资产设计",
+      "version": "1.0",
+      "file": "occupational-clothing-asset-skill.SKILL.md",
+      "sha256": "caec57da822f8cceb6e9f3ea735bef9463501a979bcd40bb054abc612ff0d80e"
+    },
+    "poster": {
+      "name": "通用海报设计",
+      "version": "1.1.0",
+      "file": "Universal_Poster_Design_Skill_v1.1.0.zip",
+      "sha256": "5676cd3cdf8977a4231b685d04011d69fd7c3604abee06dd588d887418020037",
+      "entry": "universal-poster-design/SKILL.md"
+    },
+    "comic": {
+      "name": "工业安全漫画",
+      "version": "1.0.0",
+      "file": "Industrial_Safety_Manga_Studio_GPT_v1.0.0.zip",
+      "sha256": "124ee1dc9baae7f7da75cb8e9d4f4197e2959bf5b2adf360bc28d4186a1c1714",
+      "entry": "Industrial_Safety_Manga_Studio_GPT_v1.0.0/SKILL.md"
+    },
+    "merchandise": {
+      "name": "文创设计工作流",
+      "version": "1.1.0",
+      "file": "cultural-design-workflow-skill-v1.1.0.zip",
+      "sha256": "ce60aa2028b3f835217c81f478be70bfdc965b2cc99bca9e68d780e1f04f9896",
+      "entry": "cultural-design-workflow-skill-v1.1.0/SKILL.md"
+    },
+    "expressions": {
+      "name": "基础表情包设计",
+      "version": "1.1",
+      "file": "Basic_IP_Expression_Sticker_Skill_v1.1.txt",
+      "sha256": "9db4c73aaf6bfd0057a145f64f4d0a646e20b61a9c5f1bcf67458a39abcbceeb"
+    },
+    "animation": {
+      "name": "动态表情动画",
+      "version": "1.0",
+      "file": "Dynamic_Sticker_Animation_Skill.skill.md",
+      "sha256": "654fb28e1b005a2266ad9f3e4ea504c2f3e6793ad6f1a42b6620ba158f012769"
+    }
+  },
+  "stages": [
+    {
+      "id": "identity",
+      "name": "项目与身份锁定",
+      "depends": [],
+      "sources": [
+        "presentation"
+      ],
+      "inputs": [
+        "character-reference",
+        "brief"
+      ],
+      "method": "identity"
+    },
+    {
+      "id": "cover",
+      "name": "确认封面与视觉语言",
+      "depends": [
+        "identity"
+      ],
+      "sources": [
+        "presentation"
+      ],
+      "inputs": [
+        "character-reference",
+        "brief"
+      ],
+      "method": "cover"
+    },
+    {
+      "id": "character",
+      "name": "角色介绍",
+      "depends": [
+        "cover"
+      ],
+      "sources": [
+        "presentation"
+      ],
+      "inputs": [
+        "character-reference",
+        "brief"
+      ],
+      "method": "character"
+    },
+    {
+      "id": "turnaround",
+      "name": "三视图",
+      "depends": [
+        "cover"
+      ],
+      "sources": [
+        "presentation"
+      ],
+      "inputs": [
+        "character-reference"
+      ],
+      "method": "turnaround"
+    },
+    {
+      "id": "palette",
+      "name": "配色规范",
+      "depends": [
+        "cover"
+      ],
+      "sources": [
+        "presentation"
+      ],
+      "inputs": [
+        "brief"
+      ],
+      "method": "palette"
+    },
+    {
+      "id": "actions",
+      "name": "岗位动作",
+      "depends": [
+        "cover"
+      ],
+      "sources": [
+        "presentation"
+      ],
+      "inputs": [
+        "character-reference",
+        "brief"
+      ],
+      "method": "actions"
+    },
+    {
+      "id": "companion",
+      "name": "配角",
+      "depends": [
+        "cover"
+      ],
+      "sources": [
+        "presentation"
+      ],
+      "inputs": [
+        "character-reference",
+        "brief"
+      ],
+      "method": "companion"
+    },
+    {
+      "id": "graphics",
+      "name": "辅助图形",
+      "depends": [
+        "cover"
+      ],
+      "sources": [
+        "presentation"
+      ],
+      "inputs": [
+        "brief"
+      ],
+      "method": "graphics"
+    },
+    {
+      "id": "workwear",
+      "name": "职业形象",
+      "depends": [
+        "cover"
+      ],
+      "sources": [
+        "coordinator",
+        "workwear"
+      ],
+      "inputs": [
+        "character-reference",
+        "brief"
+      ],
+      "method": "workwear"
+    },
+    {
+      "id": "poster",
+      "name": "系列海报",
+      "depends": [
+        "cover"
+      ],
+      "sources": [
+        "coordinator",
+        "poster"
+      ],
+      "inputs": [
+        "character-reference",
+        "brief"
+      ],
+      "method": "poster"
+    },
+    {
+      "id": "comic",
+      "name": "安全条漫",
+      "depends": [
+        "cover"
+      ],
+      "sources": [
+        "coordinator",
+        "comic"
+      ],
+      "inputs": [
+        "character-reference",
+        "brief"
+      ],
+      "method": "comic"
+    },
+    {
+      "id": "expressions",
+      "name": "静态表情",
+      "depends": [
+        "cover"
+      ],
+      "sources": [
+        "coordinator",
+        "expressions"
+      ],
+      "inputs": [
+        "character-reference",
+        "brief"
+      ],
+      "method": "expressions"
+    },
+    {
+      "id": "merchandise",
+      "name": "原创文创",
+      "depends": [
+        "cover"
+      ],
+      "sources": [
+        "coordinator",
+        "merchandise"
+      ],
+      "inputs": [
+        "character-reference",
+        "brief"
+      ],
+      "method": "merchandise"
+    },
+    {
+      "id": "animation",
+      "name": "动态表情（按需）",
+      "depends": [
+        "cover"
+      ],
+      "sources": [
+        "coordinator",
+        "animation"
+      ],
+      "inputs": [
+        "character-reference",
+        "brief"
+      ],
+      "method": "animation"
+    },
+    {
+      "id": "curation",
+      "name": "原图策展",
+      "depends": [
+        "cover"
+      ],
+      "sources": [
+        "presentation"
+      ],
+      "inputs": [],
+      "method": "curation"
+    },
+    {
+      "id": "closing",
+      "name": "独立封底",
+      "depends": [
+        "cover"
+      ],
+      "sources": [
+        "presentation"
+      ],
+      "inputs": [],
+      "method": "closing"
+    },
+    {
+      "id": "review",
+      "name": "逐页复核、回退与交付",
+      "depends": [],
+      "sources": [
+        "presentation"
+      ],
+      "inputs": [],
+      "method": "review"
+    }
+  ]
+}

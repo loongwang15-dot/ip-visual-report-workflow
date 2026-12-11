@@ -1,0 +1,112 @@
+{
+  "skill_id": "ip-visual-report-workflow",
+  "version": "1.1.0",
+  "date": "2026-12-08",
+  "scope": "installed-skill",
+  "file_count": 17,
+  "original_source_files": 7,
+  "files": [
+    {
+      "path": "ip-visual-report-workflow/assets/accepted-report-v1.json",
+      "bytes": 3774,
+      "sha256": "b5da287f2e557df354226532a34ab4c613ff70abc2c2769b4bfa9e2c5addfe3e",
+      "git_blob": "b9a00e28fd44d11de2a1e2672cdb66fae71205e1"
+    },
+    {
+      "path": "ip-visual-report-workflow/assets/design-capabilities.json",
+      "bytes": 6645,
+      "sha256": "d2d2f932250bf4e0a0f09d091657ddc93a61995131f2a21f6cc69951f6862b78",
+      "git_blob": "b0a916745e8b3dae2718c960a76d8c30b86b877b"
+    },
+    {
+      "path": "ip-visual-report-workflow/references/design-playbook.md",
+      "bytes": 7237,
+      "sha256": "330a8a82732b723a40490a4024adabfbdcb00d64efbb586e2c8928d639c5c5f8",
+      "git_blob": "582be8788954a32b8d2114903cfd2bec81571e5e"
+    },
+    {
+      "path": "ip-visual-report-workflow/references/manifest.md",
+      "bytes": 3710,
+      "sha256": "b85ad8604e3f8c021ca979d04193a92b79a302d8b48da601007600c291d679a8",
+      "git_blob": "bbc61afbbe2415ebde1a033f3b6b55b4ce7c7d9a"
+    },
+    {
+      "path": "ip-visual-report-workflow/references/production.md",
+      "bytes": 2920,
+      "sha256": "851e72f4dbb1c91175bb2eb179e30e585982f9755a1a5d7c31bfb9a4d3f76f62",
+      "git_blob": "fedfc0db2534b9cdc04da6e9649f8e45ed137dd2"
+    },
+    {
+      "path": "ip-visual-report-workflow/references/workflow.md",
+      "bytes": 2157,
+      "sha256": "13e49be21f857ff9e9827bdbcec9ca677e085a76e709e83440d8d430f011e45b",
+      "git_blob": "b45b2dbcac2eb52818962cefda5bb8ef513629fe"
+    },
+    {
+      "path": "ip-visual-report-workflow/scripts/compose_report.py",
+      "bytes": 16648,
+      "sha256": "46396028eb1f1fd5a506b92648d2eeb647b6c321ef30843c37a4073362ec342e",
+      "git_blob": "24931f943cf5bd3f54563c38a848cc8b82f17a67"
+    },
+    {
+      "path": "ip-visual-report-workflow/scripts/plan_design.py",
+      "bytes": 6589,
+      "sha256": "2890e7b10613f3ebc9c447b2002022c3c625e7aeed33d9c699a31d892e8f9896",
+      "git_blob": "e44d70a6d8d9154fd89eb1d04a6106fb417609c3"
+    },
+    {
+      "path": "ip-visual-report-workflow/SKILL.md",
+      "bytes": 3697,
+      "sha256": "34b07a6ad0f17cbc59354f474384d3b5f1424323d377afa82fd249d0899cfe2e",
+      "git_blob": "df28aa0109e6fcef9b5b3bbd94abc4e387b0114e"
+    },
+    {
+      "path": "ip-visual-report-workflow/sources/Basic_IP_Expression_Sticker_Skill_v1.1.txt",
+      "bytes": 15466,
+      "sha256": "9db4c73aaf6bfd0057a145f64f4d0a646e20b61a9c5f1bcf67458a39abcbceeb",
+      "git_blob": "8572c903cd3fbafc55b4f6ff4b75814b930f9a45"
+    },
+    {
+      "path": "ip-visual-report-workflow/sources/cultural-design-workflow-skill-v1.1.0.zip",
+      "bytes": 31007,
+      "sha256": "ce60aa2028b3f835217c81f478be70bfdc965b2cc99bca9e68d780e1f04f9896",
+      "git_blob": "ecfe2c6d744b7ffd602b4e073468a462289deb7c"
+    },
+    {
+      "path": "ip-visual-report-workflow/sources/Dynamic_Sticker_Animation_Skill.skill.md",
+      "bytes": 8574,
+      "sha256": "654fb28e1b005a2266ad9f3e4ea504c2f3e6793ad6f1a42b6620ba158f012769",
+      "git_blob": "4e6e57a7025eb1b1cdedb2690f3386f00d5f1c26"
+    },
+    {
+      "path": "ip-visual-report-workflow/sources/Industrial_Safety_Manga_Studio_GPT_v1.0.0.zip",
+      "bytes": 19868,
+      "sha256": "124ee1dc9baae7f7da75cb8e9d4f4197e2959bf5b2adf360bc28d4186a1c1714",
+      "git_blob": "127ff59b2c7583c86c3673ef2252d282b0c5368b"
+    },
+    {
+      "path": "ip-visual-report-workflow/sources/IP视觉汇报与专项协同_Codex候选技能包.zip",
+      "bytes": 15555,
+      "sha256": "70978e78592797925b86549697ad03b543f5259ef61ee11dd2e2e069aea30dcf",
+      "git_blob": "94e21e200879b9dfd3521fe96fe379cae2af6ab2"
+    },
+    {
+      "path": "ip-visual-report-workflow/sources/occupational-clothing-asset-skill.SKILL.md",
+      "bytes": 9373,
+      "sha256": "caec57da822f8cceb6e9f3ea735bef9463501a979bcd40bb054abc612ff0d80e",
+      "git_blob": "13c7c838b6d957ad66d408ffc3dc4e2ab291b7da"
+    },
+    {
+      "path": "ip-visual-report-workflow/sources/Universal_Poster_Design_Skill_v1.1.0.zip",
+      "bytes": 1072994,
+      "sha256": "5676cd3cdf8977a4231b685d04011d69fd7c3604abee06dd588d887418020037",
+      "git_blob": "649b1dc270b0d6d88d68b486d482db55916c9316"
+    },
+    {
+      "path": "ip-visual-report-workflow/VERSION",
+      "bytes": 6,
+      "sha256": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
+      "git_blob": "9084fa2f716a7117829f3f32a5f4cef400e02903"
+    }
+  ]
+}
