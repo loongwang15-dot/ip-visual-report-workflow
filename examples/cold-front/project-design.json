@@ -1,0 +1,21 @@
+{
+  "inputs": {
+    "character-reference": "inputs/character-reference.png",
+    "brief": "inputs/brief.md"
+  },
+  "scope": [
+    "identity",
+    "cover"
+  ],
+  "stage_references": {
+    "cover": [
+      "inputs/character-reference.png"
+    ]
+  },
+  "reviewed_outputs": {
+    "identity": [
+      "inputs/character-reference.png",
+      "inputs/brief.md"
+    ]
+  }
+}

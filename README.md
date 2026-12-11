@@ -4,7 +4,7 @@
 
 IP 视觉汇报 Skill 面向品牌、城市及公共传播的 IP 设计项目。输入一个或多个已确认的 IP 形象、项目文案和用途，输出一套能给客户评审的视觉提案，以及项目所需的独立物料。最大的不同：提案里的海报、条漫、表情和文创有对应的独立成品，不只是页面上的效果占位。
 
-[案例展示](#案例展示) · [专项 Skill](#专项-skill-与实测成品) · [方法与结论](#提案怎么做怎么验收) · [安装与使用手册](docs/user-guide.md) · [版本索引](#版本索引)
+[案例展示](#案例展示) · [专项 Skill](#专项-skill-与实测成品) · [方法与结论](#提案怎么做怎么验收) · [安装与使用手册](docs/user-guide.md) · [可运行入门案例](examples/cold-front/README.md) · [版本索引](#版本索引)
 
 ## 案例展示
 
@@ -127,10 +127,11 @@ IP 视觉汇报 Skill 面向品牌、城市及公共传播的 IP 设计项目。
 
 ## 安装到 Agent
 
-当前公开版本为 v1.1.0。公开仓库提供完整 Skill、部署校验清单和使用手册，安装只从本仓取文件。
+当前公开版本为 v1.1.0。公开仓库提供完整 Skill、部署校验清单、使用手册和入门素材，安装只从本仓取文件。
 
 1. 按[安装与使用手册](docs/user-guide.md#安装到当前-codex-项目)检查环境、校验 17 个文件并安装到项目。
-2. 在新会话里输入 `$ip-visual-report-workflow`，附上角色母版、项目简报和所需交付物。
+2. 运行 [Cold Front 入门案例](examples/cold-front/README.md)，从角色母版和简报生成一张大字海报，或直接校验并复用示例原图。
+3. 在新会话里输入 `$ip-visual-report-workflow`，附上角色母版、项目简报和所需交付物。
 
 [固定的 v1.1.0 Skill 源码](https://github.com/loongwang15-dot/ip-visual-report-workflow/tree/01cbc41ff4e87dbfa046c3447aba4ba20b2378ec/ip-visual-report-workflow) · [部署校验清单](deployment-manifest.json) · [术语和字段映射](docs/user-guide.md#术语和字段映射)
 
