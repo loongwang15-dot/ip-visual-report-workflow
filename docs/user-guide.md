@@ -15,7 +15,7 @@ python -c "import hashlib,json; from pathlib import Path; r=Path('ip-report-rele
 本版应显示 `Skill 1.1.0 files 17 mismatches []`。校验通过后复制整个目录。下面的命令会在目标已存在时停止；请先核对已有版本。
 
 ```sh
-python -c "from shutil import copytree; copytree('ip-report-release/ip-visual-report-workflow','.agents/skills/ip-visual-report-workflow')"
+python -c "from pathlib import Path; from shutil import copytree; Path('.agents/skills').mkdir(parents=True, exist_ok=True); copytree('ip-report-release/ip-visual-report-workflow','.agents/skills/ip-visual-report-workflow')"
 ```
 
 新开一个以目标项目为工作目录的 Codex 会话，输入 `$ip-visual-report-workflow`，或在技能选择器中搜索该名称。看到同名 Skill 时，核对项目级路径是否为 `.agents/skills/ip-visual-report-workflow/SKILL.md`。需要跨项目使用时，Codex 也支持用户级 `~/.agents/skills/`。其他 Agent 请按其官方文档确认目录、脚本执行与生图支持。 [Codex Skills 官方文档](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)

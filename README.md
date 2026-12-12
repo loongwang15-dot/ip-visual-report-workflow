@@ -120,7 +120,7 @@ Skill 保留真实素材、角色身份、项目方向、交付范围和验收�
 git -c core.autocrlf=false clone https://github.com/loongwang15-dot/ip-visual-report-workflow.git ip-report-release
 python -c "import sys; print(sys.version); sys.exit(sys.version_info < (3, 10))"
 python -c "import hashlib,json; from pathlib import Path; r=Path('ip-report-release'); m=json.loads((r/'deployment-manifest.json').read_text(encoding='utf-8')); f=m['files']; bad=[e['path'] for e in f if not (r/e['path']).is_file() or (r/e['path']).stat().st_size != e['bytes'] or hashlib.sha256((r/e['path']).read_bytes()).hexdigest() != e['sha256']]; print('Skill',m['version'],'files',len(f),'mismatches',bad); raise SystemExit(bool(bad) or len(f) != m['file_count'])"
-python -c "from shutil import copytree; copytree('ip-report-release/ip-visual-report-workflow','.agents/skills/ip-visual-report-workflow')"
+python -c "from pathlib import Path; from shutil import copytree; Path('.agents/skills').mkdir(parents=True, exist_ok=True); copytree('ip-report-release/ip-visual-report-workflow','.agents/skills/ip-visual-report-workflow')"
 ```
 
 校验通过后应显示 `Skill 1.1.0 files 17 mismatches []`。复制命令在目标目录已存在时会停止，请先核对已有版本。
