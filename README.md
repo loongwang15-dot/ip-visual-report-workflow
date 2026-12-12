@@ -2,42 +2,22 @@
 
 **从一个或多个已确认的 IP 形象，做到一套可评审的商业提案，以及一组能独立审校和返修的作品。**
 
-IP 视觉汇报 Skill 面向品牌、城市及公共传播的 IP 设计项目。输入一个或多个已确认的 IP 形象、项目文案和用途，输出一套能给客户评审的视觉提案，以及项目所需的独立物料。最大的不同：提案里的海报、条漫、表情和文创有对应的独立成品，不只是页面上的效果占位。
+IP 视觉汇报 Skill 面向品牌、文创与商业概念 IP 设计项目。输入一个或多个已确认的 IP 形象、项目文案和用途，输出一套能给客户评审的视觉提案，以及项目所需的独立物料。最大的不同：提案里的海报、条漫、表情和文创有对应的独立成品，不只是页面上的效果占位。
 
-[案例展示](#案例展示) · [专项 Skill](#专项-skill-与实测成品) · [方法与结论](#提案怎么做怎么验收) · [安装与使用手册](docs/user-guide.md) · [可运行入门案例](examples/cold-front/README.md) · [版本索引](#版本索引)
+[案例展示](#案例展示) · [设计能力](#能做什么) · [提案方法](#提案怎么做怎么验收) · [安装与使用手册](docs/user-guide.md) · [可运行入门案例](examples/cold-front/README.md) · [版本索引](#版本索引)
 
 ## 案例展示
 
-| [火花与补丁 · 街角照应站](docs/showcase/fire-and-patch/README.md) | [宁安安 · 工伤预防 IP 视觉提案](docs/showcase/ning-anan/README.md) |
-| :---: | :---: |
-| [![火花与补丁：暖灯窗格封面](docs/showcase/fire-and-patch/cover.webp)](docs/showcase/fire-and-patch/README.md) | [![宁安安工伤预防 IP 视觉提案封面](docs/showcase/ning-anan/cover.webp)](docs/showcase/ning-anan/README.md) |
-| 两个角色怎样讲成一套潮玩提案 | 一个主角色怎样延展到不同安全传播场景 |
+当前对外案例统一展示三套原创商业品牌方向的 IP 视觉概念提案，分别覆盖户外补给、文具邮局与夜读生活方式。
 
-### 火花与补丁 · 双角色潮玩提案
+| [过岭补给站 · RIDGE STOP](docs/showcase/ridge-stop/README.md) | [折页邮局 · PLI POST](docs/showcase/pli-post/README.md) | [眠汐 · MELUME](docs/showcase/melume/README.md) |
+| :---: | :---: | :---: |
+| ![过岭补给站封面](docs/showcase/ridge-stop/cover.webp) | ![折页邮局封面](docs/showcase/pli-post/cover.webp) | ![眠汐封面](docs/showcase/melume/cover.webp) |
+| 城市徒步补给站 · 13 页提案 | 概念文具品牌 · 12 页提案 | 夜读生活品牌 · 14 页提案 |
 
-焰仔负责点亮，补丁负责照应。暖灯、深蓝绒布和缝线把角色互动、海报、表情和文创串成一套。原提案 12 页。
+[查看三套商业案例总览](docs/showcase/README.md)
 
-| 角色互动 | 系列海报〔审阅稿〕 |
-| :---: | :---: |
-| [![角色互动](docs/showcase/fire-and-patch/character-interaction.webp)](docs/showcase/fire-and-patch/character-interaction.webp) | [![系列海报〔审阅稿〕](docs/showcase/fire-and-patch/poster-series.webp)](docs/showcase/fire-and-patch/poster-series.webp) |
-| **静态表情** | **文创概念** |
-| [![静态表情](docs/showcase/fire-and-patch/stickers.webp)](docs/showcase/fire-and-patch/stickers.webp) | [![文创概念](docs/showcase/fire-and-patch/merch.webp)](docs/showcase/fire-and-patch/merch.webp) |
-
-[查看更多《火花与补丁》](docs/showcase/fire-and-patch/README.md)
-
-### 宁安安 · 工伤预防 IP 视觉提案
-
-以宁安安和小杞串起中宁县工伤预防场景。枸杞花叶和反光饰带延伸成辅助图形，再用上岗、疏散通道等主题检验角色在不同物料中的表现。原提案 15 页。
-
-| 角色三视图 | 主题海报 |
-| :---: | :---: |
-| [![角色三视图](docs/showcase/ning-anan/character-views.webp)](docs/showcase/ning-anan/character-views.webp) | [![主题海报](docs/showcase/ning-anan/poster-series.webp)](docs/showcase/ning-anan/poster-series.webp) |
-| **安全条漫** | **文创概念** |
-| [![安全条漫](docs/showcase/ning-anan/comics.webp)](docs/showcase/ning-anan/comics.webp) | [![文创概念](docs/showcase/ning-anan/merch.webp)](docs/showcase/ning-anan/merch.webp) |
-
-[查看更多《宁安安》，含辅助图形和静态表情](docs/showcase/ning-anan/README.md)
-
-> 首页预览来自已认可的提案。效果通过评审不等于物料已达到发布、上架或生产规格：《火花与补丁》的系列海报仍是审阅稿；文创图是概念效果。
+> 三套均为原创概念提案，不代表真实客户委托、已上市产品或量产交付。公开仓库展示封面与项目说明；完整原始交付资料另行留存。海报为屏显概念稿，不作为印刷终稿。
 
 ## 能做什么
 
@@ -48,76 +28,14 @@ IP 视觉汇报 Skill 面向品牌、城市及公共传播的 IP 设计项目。
 | **提案编排** | 从封面定调到角色设定、应用和收尾，按项目组织讲述顺序，不强制套固定页数。 |
 | **成品验收** | 对照 IP 母版、项目文案和交付规格看实际成品。单件不合格就退回对应物料或页面，不重做全套。 |
 
-## 专项 Skill 与实测成品
-
-这一栏展示资料空间里其他项目的专项作品，不重复使用上面两套提案的图片。只展示作品本身，不加汇报底板；点图可放大。
-
-### 海报设计
-
-直接展示平面原画：包括文字构成、展览、文创以及 IP 和公益宣传海报，不套样机或汇报底板。
-
-| 通小安 · 安全宣传海报 | 博州 · 工伤预防宣传海报 |
-| :---: | :---: |
-| <a href="docs/showcase/specialties/poster-tongxiaoan.webp"><img src="docs/showcase/specialties/poster-tongxiaoan.webp" alt="通小安 · 安全宣传海报" width="355"></a> | <a href="docs/showcase/specialties/poster-bozhou-safety.webp"><img src="docs/showcase/specialties/poster-bozhou-safety.webp" alt="博州 · 工伤预防宣传海报" width="355"></a> |
-
-#### 赣州中秋系列 · 月圆人安，平安归家
-
-| 归途站台 | 家门团聚 |
-| :---: | :---: |
-| <a href="docs/showcase/ganzhou-midautumn/poster-01.webp"><img src="docs/showcase/ganzhou-midautumn/poster-01.webp" alt="归途站台" width="350"></a> | <a href="docs/showcase/ganzhou-midautumn/poster-02.webp"><img src="docs/showcase/ganzhou-midautumn/poster-02.webp" alt="家门团聚" width="350"></a> |
-
-[看完 4 张赣州中秋系列海报](docs/showcase/ganzhou-midautumn/README.md)
-
-#### 工伤保险主题宣传
-
-<a href="docs/showcase/specialties/poster-work-injury-insurance.webp"><img src="docs/showcase/specialties/poster-work-injury-insurance.webp" alt="工伤保险 · 与您风雨同舟" width="680"></a>
-
-### 条漫与漫画海报
-
-用分镜、景别和对白把场景讲清楚。以下直接展示竖版条漫和平面四格原画，保留完整画格，不外加说明底板。
-
-<a href="docs/showcase/specialties/comic-peach-training-artwork.webp"><img src="docs/showcase/specialties/comic-peach-training-artwork.webp" alt="安宝·桃嘟嘟 · 三级安全教育条漫原画" width="345"></a>
-
-### 文创设计
-
-同一个 IP 在不同物件上需要不同的结构与图形处理。以下是安宝·桃嘟嘟的单品概念效果；生产尺寸、工艺和打样另行确认。
-
-| 雨天慢一点 · 折叠伞 | 晚安 · 床头夜灯 |
-| :---: | :---: |
-| <a href="docs/showcase/specialties/peach-umbrella.webp"><img src="docs/showcase/specialties/peach-umbrella.webp" alt="雨天慢一点 · 折叠伞" width="340"></a> | <a href="docs/showcase/specialties/peach-nightlight.webp"><img src="docs/showcase/specialties/peach-nightlight.webp" alt="晚安 · 床头夜灯" width="340"></a> |
-
-| 口袋清空 · 钥匙托盘 | 一路平安 · 行李牌 |
-| :---: | :---: |
-| <a href="docs/showcase/specialties/peach-tray.webp"><img src="docs/showcase/specialties/peach-tray.webp" alt="口袋清空 · 钥匙托盘" width="340"></a> | <a href="docs/showcase/specialties/peach-luggage-tag.webp"><img src="docs/showcase/specialties/peach-luggage-tag.webp" alt="一路平安 · 行李牌" width="340"></a> |
-
-<a href="docs/showcase/specialties/merch-peach-bag.webp"><img src="docs/showcase/specialties/merch-peach-bag.webp" alt="桃形随身小包" width="340"></a>
-
-### 静态表情包
-
-先让姿态和表情讲清语义，再用短字强化。每张可独立审阅；预览不等于平台上架版。
-
-| 收到 | 没问题 | 别慌 | 辛苦了 |
-| :---: | :---: | :---: | :---: |
-| <a href="docs/showcase/specialties/peach-received.webp"><img src="docs/showcase/specialties/peach-received.webp" alt="安宝·桃嘟嘟：收到" width="145"></a> | <a href="docs/showcase/specialties/peach-no-problem.webp"><img src="docs/showcase/specialties/peach-no-problem.webp" alt="安宝·桃嘟嘟：没问题" width="145"></a> | <a href="docs/showcase/specialties/peach-stay-calm.webp"><img src="docs/showcase/specialties/peach-stay-calm.webp" alt="安宝·桃嘟嘟：别慌" width="145"></a> | <a href="docs/showcase/specialties/peach-thank-you.webp"><img src="docs/showcase/specialties/peach-thank-you.webp" alt="安宝·桃嘟嘟：辛苦了" width="145"></a> |
-
-### 动态表情包 · 青铜峡安全小鹿
-
-从项目原始包选 4 张直接播放，展示敬礼、查隐患、戴帽提示和比心。全部 16 张均为多帧循环 GIF，保留原文件，不用首帧截图替代。
-
-| 收到 | 查找隐患 | 戴好帽子哦 | 谢谢啦 |
-| :---: | :---: | :---: | :---: |
-| <a href="docs/showcase/qingtongxia-stickers/sticker-04.gif"><img src="docs/showcase/qingtongxia-stickers/sticker-04.gif" alt="收到" width="145"></a> | <a href="docs/showcase/qingtongxia-stickers/sticker-05.gif"><img src="docs/showcase/qingtongxia-stickers/sticker-05.gif" alt="查找隐患" width="145"></a> | <a href="docs/showcase/qingtongxia-stickers/sticker-10.gif"><img src="docs/showcase/qingtongxia-stickers/sticker-10.gif" alt="戴好帽子哦" width="145"></a> | <a href="docs/showcase/qingtongxia-stickers/sticker-11.gif"><img src="docs/showcase/qingtongxia-stickers/sticker-11.gif" alt="谢谢啦" width="145"></a> |
-
-[查看青铜峡 16 张动态表情](docs/showcase/qingtongxia-stickers/README.md)
-
 ## 提案怎么做、怎么验收
 
-1. **先定要讲什么。** 对照角色母版、项目文案和受众，确定客户看完需要理解什么。宁安安要讲角色怎样服务安全传播；《火花与补丁》要先讲清两只角色为什么是一对搭档。
-2. **用封面定方向，不定死每页。** 保留已认可的封面和角色识别特征，后续延续项目的颜色、材质或辅助图形，但让构图服从内容。双 IP 案例沿用暖灯与缝线，没有把每页都做成封面的样子。
-3. **先做独立物料，再策展成提案。** 海报保留完整场景与标题，条漫保留完整分镜与对白，文创按产品用途分别设计。汇报以实际成品为依据，按「建立角色 → 解释设计 → 展示应用」组织，不把样机截图冒充独立物料。
-4. **最后看实图，分开验收。** 宁安安用 15 页展示主角色在职业应用、海报、条漫等不同场景中的延展；《火花与补丁》用 12 页验证多角色也能讲成一套提案。双 IP 的四张海报原生宽度是 1024 px，低于专项要求的 1280 px，所以只作视觉审阅，返修也只动对应海报和页面。文创概念图不当作制作稿。
+1. **先理解品牌与使用情境。** 从目标人群、使用场景和品牌语义出发，确定 IP 要承担的角色与沟通任务。
+2. **先锁定角色身份，再做场景延展。** 以母版为唯一身份依据，保持比例、识别特征与核心视觉资产稳定；动作、道具和场景随项目调整。
+3. **让每套物料服务于同一个品牌概念。** 户外补给站强调路线、补给与装备；文具邮局围绕书信、投递与纸艺；夜读品牌围绕阅读、陪伴与柔和光感。统一的是品牌逻辑，不是把同一套版式换色复用。
+4. **独立物料分别验收，再编排成提案。** 海报、条漫、表情和文创都要能独立成立；最后检查角色一致性、文字、页面节奏和交付范围，未完成或未验证的项目如实标注。
 
-**结论：提案能讲，物料能做，问题能定位到单件返修。** 两套案例的题材、角色数量和画面语言都不同；能带到下一案的是做方案的方法，而不是这一案的风格和版式。
+**模型负责设计，Skill 负责组织，QA 负责验收。** 工作流沉淀可复用的组织与审校方法，不把某个案例的构图、风格或版式固化成所有项目的唯一解法。
 
 ### 顺势而为：模型变强，工作流也能变强
 
