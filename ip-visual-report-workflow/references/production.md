@@ -5,6 +5,7 @@
 ```json
 {
   "project_root": ".",
+  "edition": "current",
   "inputs": {
     "character-reference": "inputs/character.png",
     "brief": "inputs/brief.docx"
@@ -16,20 +17,9 @@
 }
 ```
 
-在包根目录运行：
+在技能目录运行 python scripts/plan_design.py <项目工单.json>。新作默认读取随包 sources/current。执行 python scripts/plan_design.py project.json --unpack-to <新的工作目录>，按 sources 里返回的 extracted_entry 打开所需源件。解包位置应在技能扫描目录外。已有单独安装时可改用 --skills-root <独立技能父目录> 显式指定外部来源，不匹配时只报告该项，不暗中切换。
 
-```shell
-python ip-visual-report-workflow/scripts/plan_design.py project.json
-```
-
-- `scope` 省略时包含静态全流程，动态表情需要明确加入。策展已有成品时按实际受托范围选择，阶段使用的成品与确认参考写入 `stage_references`。专用章节只接收关联的身份、基础资产、事实与文案。
-- `reviewed_outputs` 由实际视觉复核后登记，键为阶段 ID，值是对应完成文件列表。已确认封面直接写入 `confirmed_cover`。计划程序只读文件、对照版本、给出适用工单和缺项。图像生产与视觉复核在相应的设计阶段完成。
-- 源包固定在 `sources/`，已指明原包入口。执行源码路径时解压通过哈希检查的真实原包到项目临时区，读取适用的完整源码、相关引用和工具条款，记录实际调用路径。已有授权原稿可复用，未找到原专项只影响关联新作阶段。
-- 熟悉实际验收案例用 `case-study/project-design.json`。应用固定 15 页编排时，从包根目录以 `python ip-visual-report-workflow/scripts/compose_report.py compose case-study/report.json --asset-root case-study --output-dir <空的输出路径>` 运行。案例清单以项目相对路径为主，原成图在 `case-study/outputs/`。
-- 其他项目按实际资产与确认范围产生页列表，保持同一视觉语言与真原图。固定 15 页配置承载特定验收实例。
-
-## 调度与耗时记录
-
-在等待确认封面的同时，可查验原专项、整理素材和锁定已授权的文案与事实。已有确认封面直接复用。基础设计分工按真实依赖安排，例如三视图支撑职业装备，辅助图形和原型概念可以并行准备。已确认素材按阶段复用，避免为每张汇报重新画角色、商品或条漫。
-
-系列各原件和策展背景依然按单图发起。宿主能独立调度、当前输入互不依赖并允许并行时，才并行发起；复用上一张回传图作参考的任务先等其结果。多张原图直接保真放置，确认只改某页时仅重跑受影响的画面或落位。每次记实际请求、回传、重试原因、首次通过数与最后一次通过，调用等待和本机编排分别统计。已登记原始输出路径即可从当前阶段恢复。
+- 新项目默认 current。按委托填写 scope。省略时只准备角色和封面，不自动展开全部章节。已确认封面填 confirmed_cover。reviewed_outputs 只登记已实际验过的文件列表。
+- 海报、条漫、文创、动态表情按[独立版本](../assets/current-sources.json)校验便携包或显式指定的外部目录。其余专项按内置来源核对。对应作品已验收时可复用原件。版本缺失或指纹漂移时不冒称已运行，不擅自换旧版。对变更重新核验、确认兼容后再更新版本和整个目录指纹。
+- 历史回放使用 edition 为 replay，按[原版记录](workflow.md)校验随包来源，配 accepted-report-v1。需原项目工单及实际资产，包内不含整套成品。
+- 计划程序只核查文件和登记状态。新增作品用对应专项，按章节验图后再写入清单。

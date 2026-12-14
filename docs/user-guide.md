@@ -1,29 +1,72 @@
-# IP 视觉汇报 Skill 使用手册
+# IP 视觉汇报 2.0.1 使用手册
 
-这个 Skill 从已有角色母版和项目简报出发，帮助你完成角色介绍、专项物料与一套可逐页审阅的汇报。已有海报、条漫、表情包或文创图时，也可以直接编排原图。新设计需要当前 Agent 有真实图像生成和读图能力；已有素材的页面编排需要 Python 和 Pillow。整张海报的回放只需 Python 标准库。
+用已确认的角色母版和项目简报制作独立物料与汇报，或直接编排已有原图。下列安装和规划命令从目标项目根目录执行。仅安装汇报入口即可。
 
 ## 安装到当前 Codex 项目
 
-需要 Git、Python 3.10 或更新版本。下面的命令在你的目标项目根目录运行。Windows、macOS 和 Linux 使用相同的安装步骤；如果你的 Python 命令是 `py -3` 或 `python3`，替换下文的 `python`。
+1. 从[发布页](https://github.com/loongwang15-dot/ip-visual-report-workflow/releases/tag/v2.0.1)下载 `ip-visual-report-workflow-2.0.1-portable.zip`，解压到项目下的 `ip-report-release` 目录。确保该目录直接包含 `install.py`、`deployment-manifest.json`、`部署说明.md` 和技能目录。需要案例文件时用下面的 Git 方式替代下载。
+2. 若用 Git 获取固定版本，执行下面的命令。两种来源选其一。
 
 ```sh
-git -c core.autocrlf=false clone https://github.com/loongwang15-dot/ip-visual-report-workflow.git ip-report-release
-python -c "import sys; print(sys.version); sys.exit(sys.version_info < (3, 10))"
-python -c "import hashlib,json; from pathlib import Path; r=Path('ip-report-release'); m=json.loads((r/'deployment-manifest.json').read_text(encoding='utf-8')); f=m['files']; bad=[e['path'] for e in f if not (r/e['path']).is_file() or (r/e['path']).stat().st_size != e['bytes'] or hashlib.sha256((r/e['path']).read_bytes()).hexdigest() != e['sha256']]; print('Skill',m['version'],'files',len(f),'mismatches',bad); raise SystemExit(bool(bad) or len(f) != m['file_count'])"
+git -c core.autocrlf=false clone --depth 1 --branch v2.0.1 https://github.com/loongwang15-dot/ip-visual-report-workflow.git ip-report-release
 ```
 
-本版应显示 `Skill 1.1.0 files 17 mismatches []`。校验通过后复制整个目录。下面的命令会在目标已存在时停止；请先核对已有版本。
+3. 用 Python 3.10+ 校验并复制。在 Windows 可将 python 换成 py -3 或 python3.12，在 macOS 或 Linux 上按环境改用 python3。
 
 ```sh
-python -c "from pathlib import Path; from shutil import copytree; Path('.agents/skills').mkdir(parents=True, exist_ok=True); copytree('ip-report-release/ip-visual-report-workflow','.agents/skills/ip-visual-report-workflow')"
+python ip-report-release/install.py
+python ip-report-release/install.py --project .
 ```
 
-新开一个以目标项目为工作目录的 Codex 会话，输入 `$ip-visual-report-workflow`，或在技能选择器中搜索该名称。看到同名 Skill 时，核对项目级路径是否为 `.agents/skills/ip-visual-report-workflow/SKILL.md`。需要跨项目使用时，Codex 也支持用户级 `~/.agents/skills/`。其他 Agent 请按其官方文档确认目录、脚本执行与生图支持。 [Codex Skills 官方文档](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
+第一条仅校验 25 个文件，预期 `OK ip-visual-report-workflow 2.0.1 files 25 mismatches []`。第二条将完整目录装到 `.agents/skills/ip-visual-report-workflow/`。用户级安装可单独运行 `python ip-report-release/install.py --user`，目标为用户主目录的 `.agents/skills/`。避免在不同搜索目录同时安装同名技能。安装器不会覆盖现有目标。
 
-仅运行设计计划用 Python 标准库即可。运行编排程序，请在你的 Python 环境中安装 Pillow。
+4. 新开以目标项目为工作目录的 Codex 会话，输入 `$ip-visual-report-workflow` 并核对来源路径。项目之外的宿主请先确认它能发现技能、读取源件及运行所需工具。
+
+## 升级与回退
+
+先运行旧版的校验或保留旧目录指纹。把原有的整个同名技能文件夹备份到所有技能搜索目录之外，核对文件后移出原安装路径。再用上述命令装到原层级，核对 `VERSION`、入口及真实项目计划。回退时先保留新版与新版工单，移出新版，原位恢复已核实的备份，重开会话。不要把两个版本的文件混合。旧发布代码也可从 [v1.1.0 快照](https://github.com/loongwang15-dot/ip-visual-report-workflow/tree/v1.1.0) 获取，使用该版本的手册及 17 文件校验清单。
+
+## 运行环境
+
+安装、哈希核对、准备工单和专项解包只用 Python 标准库。编排程序需要 Pillow。动态表情的本地处理还需要 NumPy 等，按解出的 requirements.txt 安装。建议在独立虚拟环境中执行。
 
 ```sh
-python -m pip install Pillow
+python -m pip install "Pillow>=10,<13"
+```
+
+仅在已解包动态表情且需要运行其工具时执行 `python -m pip install -r work/sources-01/dynamic-sticker-studio/requirements.txt`。部分媒体输入还需 FFmpeg。真实生图、审图和动态角色生成取决于宿主工具，不随 ZIP 提供。
+
+## 从新工单到独立专项
+
+将下例保存为 `project.json`。把角色母版与简报放在对应路径，已有封面时另填 `confirmed_cover`。用实际任务范围修改 `scope`。
+
+```json
+{
+  "edition": "current",
+  "inputs": {
+    "character-reference": "inputs/character.png",
+    "brief": "inputs/brief.md"
+  },
+  "scope": ["poster", "comic", "merchandise", "animation", "review"]
+}
+```
+
+```sh
+python .agents/skills/ip-visual-report-workflow/scripts/plan_design.py project.json
+python .agents/skills/ip-visual-report-workflow/scripts/plan_design.py project.json --unpack-to work/sources-01
+```
+
+第二条把本次需要的便携专项解包到一个全新的工作目录。不要解包到技能搜索目录。按返回的 `extracted_entry` 读取源件与其引用。每次重跑请指定新目录。要用已核验的独立安装，可改用 `--skills-root` 指向它们共同的父目录，不与 `--unpack-to` 并用。外部包指纹不符时不会静默换版本。`source-verified` 说明文件可核验，是否可以开始制作还要看前置阶段和实际素材。
+
+## 历史项目与新项目
+
+- 新项目默认 `current`。按委托填写 `scope`，省略后只准备 `identity` 和 `cover`。已确认封面直接复用，按本次作品准备自定义 `profile.json`。新建页序的 `id` 必须与汇报清单的 `template` 一致。`specialists` 指向实际采用的版本。详见[当前专项清单](../ip-visual-report-workflow/assets/current-sources.json)。
+- 旧工单需显式设 `"edition": "replay"` 才沿用 1.1.0 的来源与默认 16 个静态阶段。回放使用 7 个归档源件的 8 条记录。标准 15 页编排另用 `"template": "accepted-report-v1"`。阶段与页面分别计数。不要给旧作品换上新版本号。回放需要原始项目素材，发布包不包含客户原稿。
+- 完整编排示例命令如下。项目的 `profile.json` 默认紧邻 `report.json`，也可用 `--profile` 指定。只重做一页时使用 `--page` 加实际页 ID。
+
+```sh
+python .agents/skills/ip-visual-report-workflow/scripts/compose_report.py plan report.json
+python .agents/skills/ip-visual-report-workflow/scripts/compose_report.py compose report.json --output-dir report-output
 ```
 
 ## 开始自己的项目
@@ -41,7 +84,7 @@ python -m pip install Pillow
 | --- | --- |
 | IP 母版、身份锁定 | 用已确认的角色标准图核对造型、比例、颜色和标志性部件。动作和场景可随用途调整。 |
 | 工单 | 描述项目输入、设计阶段和已复核产物的 JSON，交给 `plan_design.py`。 |
-| 原专项 | 对应物料的原始设计 Skill。例如海报用 `sources/Universal_Poster_Design_Skill_v1.1.0.zip`，入口见能力清单。 |
+| 专项来源 | 新作按 `assets/current-sources.json` 和 `sources/current/` 取海报、条漫、文创及动态表情。旧版回放及其他原始来源见 `assets/design-capabilities.json`。 |
 | 源码执行、原生入口 | `source` 指校验原包后读取并按完整源码及引用执行。 `native` 指宿主已安装并实际调用匹配的专业 Skill。 |
 | 候选、候选协同 | `sources/` 中已有的汇报、专项协同参考源件。日常使用时调用主 Skill 即可。 |
 | 原图策展 | 把已完成的独立设计图按比例放入汇报页，保留全图。 |
@@ -52,7 +95,7 @@ python -m pip install Pillow
 | --- | --- |
 | `project_root` | 相对于工单所在目录，默认 `.`。工单内的文件路径以此为基准。 |
 | `inputs.character-reference`、`inputs.brief` | 一张角色母版图和一份项目文稿的路径。 |
-| `scope` | 要执行的阶段 ID 列表。省略时使用静态全流程；动态表情 `animation` 需明确加入。 |
+| `scope` | 要执行的阶段 ID 列表。新作省略时只准备身份和封面。回放省略时使用静态全流程。动态表情需明确加入。 |
 | `confirmed_cover` | 已确认封面的文件路径。编排清单另有 `kind: "confirmed-cover"`，两处可指向同一个文件。 |
 | `stage_references` | 阶段 ID → 该阶段要看的参考路径列表。 |
 | `reviewed_outputs` | 阶段 ID → 实际看图复核后的成品路径列表。计划中的 `review-recorded` 代表找到了登记文件，内容验收由实际审图负责。 |
@@ -80,7 +123,7 @@ python -m pip install Pillow
 | 位置 | 用途 |
 | --- | --- |
 | [Skill 入口](../ip-visual-report-workflow/SKILL.md) | 任务入口和交付要求 |
-| [项目工单](../ip-visual-report-workflow/references/production.md) · [执行与恢复](../ip-visual-report-workflow/references/workflow.md) | 任务参数、阶段与原包调用方法 |
+| [项目工单](../ip-visual-report-workflow/references/production.md) · [历史回放](../ip-visual-report-workflow/references/workflow.md) | 任务参数、阶段与原包调用方法 |
 | [设计手册](../ip-visual-report-workflow/references/design-playbook.md) · [编排清单协议](../ip-visual-report-workflow/references/manifest.md) | 专项设计与汇报编排规则 |
 | [阶段与原包版本](../ip-visual-report-workflow/assets/design-capabilities.json) · [标准页序](../ip-visual-report-workflow/assets/accepted-report-v1.json) | 程序读取的 ID、版本和页序 |
 

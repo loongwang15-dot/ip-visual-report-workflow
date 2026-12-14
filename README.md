@@ -1,5 +1,7 @@
 # IP Visual Report Workflow · IP 视觉汇报
 
+[下载 v2.0.1 便携包](https://github.com/loongwang15-dot/ip-visual-report-workflow/releases/download/v2.0.1/ip-visual-report-workflow-2.0.1-portable.zip) · [新装与升级](docs/user-guide.md) · [历史版本](#版本索引)
+
 **从一个或多个已确认的 IP 形象，做到一套可评审的商业提案，以及一组能独立审校和返修的作品。**
 
 IP 视觉汇报 Skill 面向品牌、文创与商业概念 IP 设计项目。输入一个或多个已确认的 IP 形象、项目文案和用途，输出一套能给客户评审的视觉提案，以及项目所需的独立物料。提案里的海报、条漫、表情和文创都有对应的独立成品，不只是页面上的效果占位。
@@ -114,41 +116,35 @@ Skill 保留真实素材、角色身份、项目方向、交付范围和验收�
 
 ## 安装 Skill｜复制命令
 
-公开仓库提供完整 Skill、部署校验清单和使用手册。下面的命令从公开仓库获取文件，校验通过后复制到当前 Codex 项目。GitHub 代码块右上角可直接复制。
+**v2.0.1 只需安装一个入口。** 海报、条漫、文创和动态表情的源包随附。已有旧版请先看[升级与回退](docs/user-guide.md#升级与回退)。使用 Python 3.10 或更新版本。下载 ZIP 后解到名为 `ip-report-release` 的独立目录，也可以在目标项目根目录运行下面的 Git 命令。
 
 ```sh
-git -c core.autocrlf=false clone https://github.com/loongwang15-dot/ip-visual-report-workflow.git ip-report-release
-python -c "import sys; print(sys.version); sys.exit(sys.version_info < (3, 10))"
-python -c "import hashlib,json; from pathlib import Path; r=Path('ip-report-release'); m=json.loads((r/'deployment-manifest.json').read_text(encoding='utf-8')); f=m['files']; bad=[e['path'] for e in f if not (r/e['path']).is_file() or (r/e['path']).stat().st_size != e['bytes'] or hashlib.sha256((r/e['path']).read_bytes()).hexdigest() != e['sha256']]; print('Skill',m['version'],'files',len(f),'mismatches',bad); raise SystemExit(bool(bad) or len(f) != m['file_count'])"
-python -c "from pathlib import Path; from shutil import copytree; Path('.agents/skills').mkdir(parents=True, exist_ok=True); copytree('ip-report-release/ip-visual-report-workflow','.agents/skills/ip-visual-report-workflow')"
+git -c core.autocrlf=false clone --depth 1 --branch v2.0.1 https://github.com/loongwang15-dot/ip-visual-report-workflow.git ip-report-release
 ```
 
-校验通过后应显示 `Skill 1.1.0 files 17 mismatches []`。复制命令在目标目录已存在时会停止，请先核对已有版本。
+在目标项目根目录校验、安装。已下载 ZIP 的用户从这里开始。
 
-- [完整安装与使用手册](docs/user-guide.md#安装到当前-codex-项目)
-- [部署校验清单](deployment-manifest.json)
-- [术语和字段映射](docs/user-guide.md#术语和字段映射)
+```sh
+python ip-report-release/install.py
+python ip-report-release/install.py --project .
+```
 
-### 推荐的 Codex 模型
+看到 `OK ip-visual-report-workflow 2.0.1 files 25 mismatches []` 表示源目录校验通过。第二条命令会创建父目录并核验安装副本，遇到同名目标时停止。需要用户级安装时，把第二条的 `--project .` 改为 `--user`。安装器不会下载模型或安装第三方库。
 
-- **日常首选：GPT-6.2 Sol，先用默认推理强度。** 适合单项制作、批量编排与常规返修。
-- **复杂提案：GPT-6.2 Astra。** 多角色、跨专项或需要逐页读图与返修判断时优先尝试；确有需要再提高推理强度。
-- **生图单独选。** 上述是执行 Skill 的 Codex 模型，不是实际出图模型。用当前宿主真实开放的生图工具，以同一母版和一页代表性成品先试跑；安装不锁定某个生图版本，也不保证每个宿主都能生图。
+新开项目会话，输入 `$ip-visual-report-workflow`，附上已确认的角色母版、项目简报和参考。比如：
 
-以上是工作流选型建议，不是本仓对两个模型做过的对照评测。实际选项以账户界面及 [OpenAI 官方模型说明](https://learn.chatgpt.com/docs/models#choose-a-model) 为准。
+> 沿用已确认的封面。制作两张独立海报和一页海报汇报，保留原字稿与角色颜色，分别验收单张作品和汇报页。
 
-### 安装后怎么开始
+规划只需 Python 标准库。编排和动态处理另有[运行依赖](docs/user-guide.md#运行环境)。需要生图或读图时确认宿主提供相应工具。适配 GPT-6.3 的工作方式不锁定模型版本。请按实际画面验收。
 
-在新会话中选择 `$ip-visual-report-workflow`，附上已确认的角色母版、项目用途与文案，说明哪些内容不能改。比如：
-
-> 用这两个已确认的角色做一套面向潮玩品牌的 IP 提案。先定封面方向，再分别制作系列海报、静态表情和三款文创概念图；交付前分开验收提案和单件物料。
-
-此入口从已有角色出发。从零定型、印刷打样、平台上架有各自的流程和验收标准。
+**迁移提示**　新项目默认 `current`，请在工单 `scope` 写明本次所需阶段。省略时只准备身份与封面。要复用 1.1.0 的来源和默认静态全流程，显式设置 `"edition": "replay"`。详见[工单字段与示例](docs/user-guide.md#术语和字段映射)。
 
 ## 版本索引
 
-| 版本 | 公开内容 |
+| 版本 | 获取与说明 |
 | --- | --- |
-| v1.1.0 | [Skill 源码](ip-visual-report-workflow/) · [变更记录](CHANGELOG.md) · [部署清单](deployment-manifest.json) · [原始验证说明](VALIDATION.md) |
+| [2.0.1](https://github.com/loongwang15-dot/ip-visual-report-workflow/releases/tag/v2.0.1) | [技能目录](ip-visual-report-workflow/) · [清单](deployment-manifest.json) · [更新记录](CHANGELOG.md) · [验证范围](VALIDATION.md) |
+| 2.0.0 | 本地过渡版，依赖另外安装的专项，保存在私有研发仓。 |
+| [1.1.0](https://github.com/loongwang15-dot/ip-visual-report-workflow/tree/v1.1.0) | [旧版 17 文件清单](https://github.com/loongwang15-dot/ip-visual-report-workflow/blob/v1.1.0/deployment-manifest.json) · [旧版手册](https://github.com/loongwang15-dot/ip-visual-report-workflow/blob/v1.1.0/docs/user-guide.md) |
 
-本仓是 IP 视觉汇报 Skill 的公开发布、安装和案例入口。[IP Design OS](https://github.com/loongwang15-dot/ip-design-os) 保留历史研发与部署备份，访问需仓库授权。
+本仓用于公开发布和案例展示。[IP Design OS](https://github.com/loongwang15-dot/ip-design-os) 保留历史研发与部署备份，访问需仓库授权。

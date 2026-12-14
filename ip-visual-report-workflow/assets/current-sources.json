@@ -1,0 +1,39 @@
+{
+  "poster": {
+    "name": "universal-poster-design",
+    "version": "2.0.0",
+    "sha256": "593c231a7df720df94d252170922ed146624cdffb2a096555a6689c7101ca73d",
+    "entry": "universal-poster-design/SKILL.md",
+    "file": "current/universal-poster-design-2.0.0.zip",
+    "archive_sha256": "20a838dde3c95510f01bf07962355e61b1cb6ca116b9a7d8eb967c9415941bcb",
+    "files": 23
+  },
+  "comic": {
+    "name": "industrial-safety-manga-studio",
+    "version": "2.0.0",
+    "sha256": "160acb55d5f3ffc1f2dc15ef1ac5d838be16bcfaa1d470e07eede0be06774122",
+    "entry": "industrial-safety-manga-studio/SKILL.md",
+    "file": "current/industrial-safety-manga-studio-2.0.0.zip",
+    "archive_sha256": "efe5cd4b28598916d64b899d4161dd30f816119bea15e727f8264462a52e36e6",
+    "files": 9
+  },
+  "merchandise": {
+    "name": "cultural-design-workflow",
+    "version": "2.0.0",
+    "sha256": "5d27cc0b2a39918c2a51f064c53e1c425b1388c0a87e1000dd62007e5c5e9f1d",
+    "entry": "cultural-design-workflow/SKILL.md",
+    "file": "current/cultural-design-workflow-2.0.0.zip",
+    "archive_sha256": "e6adf796c1a2b41d0c3b7ef9aafba2996c90d46c8f0b914d719397369c027d34",
+    "files": 18
+  },
+  "animation": {
+    "name": "dynamic-sticker-studio",
+    "version": "1.6.0",
+    "sha256": "8b619eb95779a15c9d2a33d1ce5621196b63addf2e4292fb6d9883340be66713",
+    "native_sha256": "d88523c825de75fdd8e5463710fe1d6ff0c95f6dd4c6de801cdabcf3f68d8138",
+    "entry": "dynamic-sticker-studio/SKILL.md",
+    "file": "current/dynamic-sticker-studio-1.6.0.zip",
+    "archive_sha256": "7255153c74ec1b104f099863cbec414704ccaa8b1270c73c9697ac8ae5960bce",
+    "files": 24
+  }
+}

@@ -290,10 +290,20 @@ def write_page(destination, task, size):
 
 
 def run(args):
-    profile = load_profile(getattr(args, "profile", None) or PROFILE)
     manifest_path = args.manifest.resolve()
     root = (args.asset_root or manifest_path.parent).resolve()
-    tasks, inputs = build_plan(read_json(manifest_path), profile, root)
+    manifest = read_json(manifest_path)
+    path = getattr(args, "profile", None)
+    replay = manifest.get('template') == 'accepted-report-v1'
+    if replay and path and path.resolve()!=PROFILE.resolve():
+        raise ValueError('use a distinct project ID for a custom profile')
+    profile = load_profile(path or (PROFILE if replay else manifest_path.with_name('profile.json')))
+    if not replay:
+        specs = read_json(PROFILE.parent/'current-sources.json')
+        for kind, record in profile.get('specialists',{}).items():
+            if kind in specs and any(record.get(k)!=specs[kind][k] for k in ('name','version')):
+                raise ValueError(f'{kind}: producer must match current-sources.json')
+    tasks, inputs = build_plan(manifest, profile, root)
     requested = set(getattr(args, "page", None) or [])
     if requested:
         unknown = requested - {row["id"] for row, _ in tasks}

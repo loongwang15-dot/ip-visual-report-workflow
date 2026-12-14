@@ -1,0 +1,4 @@
+ip-visual-report-workflow/** -text
+install.py -text
+deployment-manifest.json -text
+*.zip binary

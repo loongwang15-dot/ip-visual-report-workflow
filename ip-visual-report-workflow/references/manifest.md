@@ -1,4 +1,14 @@
-# 清单与编排程序
+# 新项目
+
+给新项目指定独立 template ID，在清单旁放同 ID 的 profile.json，或使用 --profile。只列本次所需的 pages，编排器只检查这些页。size 为实际 16:9 画布的像素。完整成图使用对应 kind 和 source，原封面按下方约定处理。
+需要摆放多件专项时，在 profile 的 specialists 中填写[当前版本](../assets/current-sources.json)的 name、version，并填写与本次实际制作一致的 mode 和 ratio 数组。清单 producer 与之对应。历史模板的数量、2:3 和 3:2 比例不继承。
+最小项目页序示例
+```json
+{"id":"my-project","size":[1920,1080],"pages":[{"id":"opening","kind":"base","filename":"01.png"}]}
+```
+使用 template 为 my-project 的清单，以 pages.opening.source 绑定已完成的真实页面。原版回放才用 accepted-report-v1。
+
+## 编排命令与原版回放示例
 
 运行环境为 Python 3.10+ 和 Pillow。在用户工作目录记录实际文件位置，计算 SHA-256；部署时可将技能子目录原样放进项目的 .agents/skills/ 供宿主发现。
 

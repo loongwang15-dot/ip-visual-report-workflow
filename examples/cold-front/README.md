@@ -32,6 +32,8 @@ python -c "import hashlib; from pathlib import Path; from shutil import copytree
 
 ## 实测
 
-公开仓库已匿名克隆到带中文和空格的 Windows 目录。Python 3.13 校验全部 17 个部署文件，Codex 项目级技能列表找到并启用了该入口。用示例工单核对输入、源文件与阶段状态。
+2.0.1 在 Windows、Python 3.12 上用同一工单复核，身份和封面返回上述状态。ZIP 不含本案例，复现时请按手册使用 Git 获取完整仓库。
+
+1.1.0 历史验证记录如下。公开仓库已匿名克隆到带中文和空格的 Windows 目录。Python 3.13 校验全部 17 个部署文件，Codex 项目级技能列表找到并启用了该入口。用示例工单核对输入、源文件与阶段状态。
 
 示例成图在 ChatGPT Images 网页使用高思考强度整张生成。验收了标题和副题拼写、白猫半身位置、字与角色的前后层次、原图可读性。PNG 为 1672 × 941，接近 16:9。生成具有随机性，新生成的海报按上述条件逐张检查。 [OpenAI Images 2.6 发布说明](https://openai.com/index/introducing-images-2-6/)

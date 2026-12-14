@@ -52,7 +52,92 @@ def asset_paths(values, root, label, *, multiple=False):
     return result
 
 
-def plan(project_file, source_dir):
+def fingerprint(d, normalize_example=False):
+    files={}
+    for p in d.rglob('*'):
+        if not p.is_file() or '__pycache__' in p.parts or p.suffix=='.pyc':
+            continue
+        key=p.relative_to(d).as_posix()
+        if normalize_example and key.startswith('examples/') and key.endswith('.md') and 'Σ' in key:
+            try:
+                fixed=key.encode('cp437').decode('utf-8')
+                if fixed=='examples/两个表情的动作规划.md':
+                    key=fixed
+            except UnicodeError:
+                pass
+        if key in files:
+            raise ValueError('Duplicate source path')
+        files[key]=hashlib.sha256(p.read_bytes()).hexdigest()
+    return hashlib.sha256('\n'.join(k+':'+files[k] for k in sorted(files)).encode()).hexdigest()
+
+
+def current_source(key, ref, source_dir, skills_root):
+    row={**ref, 'status':'source-missing'}
+    if skills_root is not None:
+        folder=skills_root/ref['name']
+        entry=folder/'SKILL.md'
+        row.update(path=str(entry),origin='local')
+        if entry.is_file():
+            try:
+                row['actual_sha256']=fingerprint(folder,key=='animation')
+                row['status']='source-verified' if row['actual_sha256'] in {ref['sha256'],ref.get('native_sha256')} else 'source-hash-mismatch'
+            except (ValueError,OSError):
+                row['status']='source-unreadable'
+        return row
+    path=source_dir/ref['file']
+    row.update(path=str(path),origin='bundled')
+    if not path.is_file():
+        return row
+    try:
+        row['actual_archive_sha256']=hashlib.sha256(path.read_bytes()).hexdigest()
+        if row['actual_archive_sha256']!=ref['archive_sha256']:
+            row['status']='source-hash-mismatch'
+            return row
+        with ZipFile(path) as archive:
+            archive.getinfo(ref['entry'])
+            if archive.testzip() is not None:
+                raise BadZipFile('CRC mismatch')
+        row['status']='source-verified'
+    except (OSError,BadZipFile,KeyError):
+        row['status']='source-unreadable'
+    return row
+
+
+def unpack_current(result, destination):
+    """Extract only the requested, verified current sources into a fresh directory."""
+    if result['edition']!='current':
+        raise ValueError('Use --unpack-to with current only')
+    if destination.exists() or destination.is_symlink():
+        raise ValueError('Choose a new directory for --unpack-to')
+    import tempfile
+    needed={s for stage in result['stages'] for s in stage['source_ids']}
+    bundled=[(k,v) for k,v in result['sources'].items() if k in needed and v.get('origin')=='bundled' and v['status']=='source-verified']
+    if not bundled:
+        return
+    destination.parent.mkdir(exist_ok=True,parents=True)
+    with tempfile.TemporaryDirectory(dir=destination.parent) as tmp:
+        out=Path(tmp)/'work'
+        out.mkdir()
+        for k,v in bundled:
+            from io import BytesIO
+            content=Path(v['path']).read_bytes()
+            if hashlib.sha256(content).hexdigest()!=v['archive_sha256']:
+                raise ValueError('Changed archive')
+            with ZipFile(BytesIO(content)) as z:
+                for member in z.namelist():
+                    p=Path(member)
+                    if p.anchor or '..' in p.parts or '\\' in member or ':' in member or p.parts[0]!=v['name']:
+                        raise ValueError('Invalid member')
+                z.extractall(out)
+            if fingerprint(out/v['name'])!=v['sha256']:
+                raise ValueError('Extracted file mismatch: '+k)
+            v['extracted_entry']=str(destination/v['entry'])
+        if destination.exists() or destination.is_symlink():
+            raise ValueError('Destination already exists')
+        out.rename(destination)
+
+
+def plan(project_file, source_dir, skills_root=None):
     config = json.loads(CONFIG.read_text(encoding="utf-8"))
     project = json.loads(project_file.read_text(encoding="utf-8-sig"))
     root = (project_file.parent / project.get("project_root", ".")).resolve()
@@ -63,8 +148,22 @@ def plan(project_file, source_dir):
         results["cover"] = asset_paths({"cover": project["confirmed_cover"]}, root, "confirmed_cover")["cover"]
     reviewed = {key for key, paths in results.items() if all(path.is_file() for path in paths)}
     sources = verify_sources(config["source_packages"], source_dir.resolve())
+    edition = project.get('edition','current')
+    if edition not in ('current','replay'):
+        raise ValueError('edition must be current or replay')
+    if edition=='current':
+        local=json.loads((CONFIG.parent/'current-sources.json').read_text(encoding='utf-8'))
+        for key, ref in local.items():
+            sources[key]=current_source(key, ref, source_dir.resolve(), skills_root)
+        # Standalone specialists have no dependency on the legacy coordinator.
+        for stage in config['stages']:
+            if stage['id'] in local:
+                stage['sources']=[stage['id']]
     stages = {stage["id"]: stage for stage in config["stages"]}
-    requested = project.get("scope", [key for key in stages if key != "animation"])
+    fallback = [key for key in stages if key != 'animation'] if edition=='replay' else ['identity','cover']
+    requested = project.get('scope',fallback)
+    if not requested:
+        raise ValueError('scope cannot be empty')
     if not isinstance(requested, list) or any(not isinstance(key, str) for key in requested):
         raise ValueError("scope must list stage IDs")
     unknown = (set(requested) | results.keys() | references.keys()) - stages.keys()
@@ -121,7 +220,9 @@ def plan(project_file, source_dir):
         by_stage[key] = order
         work_order.append(order)
     return {
-        "version": config["version"],
+        "version": "2.0.1",
+        "edition": edition,
+        "catalog_version": config["version"],
         "project": str(root),
         "sources": sources,
         "stages": work_order,
@@ -134,9 +235,15 @@ def main():
     parser.add_argument("project", type=Path, help="Read a project design brief manifest")
     parser.add_argument("--source-dir", type=Path, default=CONFIG.parent.parent / "sources",
                         help="Resolve the original source packages; defaults to this Skill's sources folder")
+    parser.add_argument('--skills-root', type=Path, help='Verified local skill parent folder')
+    parser.add_argument('--unpack-to',type=Path,help='Extract verified bundled specialists to a new working directory')
     args = parser.parse_args()
     try:
-        result = plan(args.project, args.source_dir)
+        if args.skills_root and args.unpack_to:
+            raise ValueError('Use either --skills-root or --unpack-to')
+        result = plan(args.project, args.source_dir, args.skills_root)
+        if args.unpack_to:
+            unpack_current(result,args.unpack_to.resolve())
     except (OSError, ValueError) as error:
         parser.exit(2, f"{error}\n")
     print(json.dumps(result, ensure_ascii=False, indent=2))
